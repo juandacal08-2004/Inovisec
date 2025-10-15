@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mapa</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">Salir</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="search-container">
+    <ion-input
+      [(ngModel)]="searchQuery"
+      placeholder="Buscar ubicación..."
+      (ionInput)="updateSuggestions()"
+    ></ion-input>
+    <ion-button (click)="onSearch()">Buscar</ion-button>
+  </div>
+
+  <!-- Lista de sugerencias -->
+  <ion-list *ngIf="suggestions.length > 0" class="suggestions">
+    <ion-item
+      button
+      *ngFor="let s of suggestions"
+      (click)="selectSuggestion(s)"
+    >
+      {{ s.description }}
+    </ion-item>
+  </ion-list>
+
+  <div id="map" style="height: 80vh;"></div>
+
+  <div class="route-info" *ngIf="routeInfo">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Ruta encontrada</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Distancia:</strong> {{ routeInfo.distance }}</p>
+        <p><strong>Duración:</strong> {{ routeInfo.duration }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

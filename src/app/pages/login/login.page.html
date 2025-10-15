@@ -1,0 +1,26 @@
+<ion-content class="login-content">
+  <div class="login-container">
+    <h1 class="app-title">APP NAME</h1>
+
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Usuario</ion-label>
+      <ion-input [(ngModel)]="email" type="email"></ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Contraseña</ion-label>
+      <ion-input [(ngModel)]="password" type="password"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="login-button" (click)="login()">
+      Iniciar Sesión
+    </ion-button>
+
+    <p class="register-text">
+      ¿No tienes cuenta?
+      <a (click)="goToRegister()">Regístrate aquí</a>
+    </p>
+
+    <p class="footer-text">Todos los derechos reservados © 2025</p>
+  </div>
+</ion-content>

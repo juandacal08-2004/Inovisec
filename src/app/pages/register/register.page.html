@@ -1,0 +1,26 @@
+<ion-content class="register-content">
+  <div class="register-container">
+    <h1 class="app-title">REGISTRARSE</h1>
+
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Correo electrónico</ion-label>
+      <ion-input [(ngModel)]="email" type="email"></ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="input-item">
+      <ion-label position="floating">Contraseña</ion-label>
+      <ion-input [(ngModel)]="password" type="password"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" class="register-button" (click)="register()">
+      Crear Cuenta
+    </ion-button>
+
+    <p class="login-text">
+      ¿Ya tienes una cuenta?
+      <a (click)="goToLogin()">Inicia sesión aquí</a>
+    </p>
+
+    <p class="footer-text">Todos los derechos reservados © 2025</p>
+  </div>
+</ion-content>

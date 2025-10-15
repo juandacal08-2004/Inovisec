@@ -1,0 +1,7 @@
+{
+  "name": "LoginMapApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
